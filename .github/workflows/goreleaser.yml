@@ -16,7 +16,18 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write # upload assets to releases
+    env:
+      APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
     steps:
+      - name: Mint GitHub App token
+        id: app
+        if: env.APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ env.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: sync-agents,homebrew-tap
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -43,8 +54,8 @@ jobs:
           version: latest
           args: release --clean
         env:
-          # GH_TOKEN (org PAT) — not the default GITHUB_TOKEN — because the
+          # App token (else the GH_TOKEN PAT), not the default GITHUB_TOKEN, because the
           # brews block pushes the cask to brickhouse-tech/homebrew-tap, a
           # separate (private) repo the auto-provisioned GITHUB_TOKEN can't write.
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.app.outputs.token || secrets.GH_TOKEN }}
           SYNC_AGENTS_VERSION: ${{ env.SYNC_AGENTS_VERSION }}
