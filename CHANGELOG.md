@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.4.5](https://github.com/brickhouse-tech/sync-agents/compare/v4.4.4...v4.4.5) (2026-12-11)
+
 ## [4.4.4](https://github.com/brickhouse-tech/sync-agents/compare/v4.4.3...v4.4.4) (2026-12-05)
 
 ## [4.4.3](https://github.com/brickhouse-tech/sync-agents/compare/v4.4.2...v4.4.3) (2026-12-05)
