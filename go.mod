@@ -1,6 +1,6 @@
 module github.com/brickhouse-tech/sync-agents/v4
 
-go 1.25
+go 1.27
 
 require (
 	github.com/spf13/cobra v1.9.1
